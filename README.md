@@ -9,6 +9,7 @@
   <a href="https://github.com/GeiserX/duplicacy-container/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/GeiserX/duplicacy-container/ci.yml?style=flat-square&label=CI" alt="CI"></a>
   <a href="https://github.com/GeiserX/duplicacy-container/blob/main/LICENSE"><img src="https://img.shields.io/github/license/GeiserX/duplicacy-container?style=flat-square" alt="License"></a>
   <a href="https://artifacthub.io/packages/helm/duplicacy/duplicacy"><img src="https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/duplicacy&style=flat-square" alt="ArtifactHub"></a>
+  <a href="https://owndata.club/projects/duplicacy/"><img src="https://owndata.club/assets/badge/member.svg" alt="Member of OwnDataClub"></a>
 </p>
 
 Container image and Helm chart for running a Duplicacy backup stack on Kubernetes: a scheduled backup Job, the [duplicacy-exporter](https://github.com/GeiserX/duplicacy-exporter) Deployment for Prometheus metrics, and an optional Web UI pod.
