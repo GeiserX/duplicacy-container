@@ -98,5 +98,15 @@ The Web UI block stays generic on purpose:
 ## Monitoring
 
 - Metrics endpoint: `/metrics`
+
+## Support this project
+
+**Disclosure.** The hosting and storage links below are affiliate links: if you sign up through them, the maintainer earns a commission at no extra cost to you.
+
+- [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB): 20% off your first plan (code `ZETQINFOOMAB`).
+- [Railway](https://railway.com?referralCode=QfZlHJ): $20 starter credit.
+- [pCloud](https://partner.pcloud.com/r/159820): encrypted cloud storage and WebDAV backup target (free 10 GB tier, lifetime and recurring plans).
+
+See all active offers at [geiserx.github.io/referrals](https://geiserx.github.io/referrals/), or run [CashPilot](https://github.com/GeiserX/CashPilot) on idle machines (earnings depend on your country, ISP and hardware; referral links support GeiserX projects too). Direct support is open on [GitHub Sponsors](https://github.com/sponsors/geiserx), [Patreon](https://www.patreon.com/geiser) and [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).
 - Health endpoint: `/health`
 - Optional Prometheus Operator integration via `exporter.serviceMonitor.enabled`
