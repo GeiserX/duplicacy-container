@@ -103,10 +103,11 @@ The Web UI block stays generic on purpose:
 
 ## Support this project
 
-**Disclosure.** The hosting and storage links below are affiliate links: if you sign up through them, the maintainer earns a commission at no extra cost to you.
+Some links below are referral links — using them supports this project at no extra cost to you.
 
-- [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB): 20% off your first plan (code `ZETQINFOOMAB`).
-- [Railway](https://railway.com?referralCode=QfZlHJ): $20 starter credit.
-- [pCloud](https://partner.pcloud.com/r/159820): encrypted cloud storage and WebDAV backup target (up to 10 GB free, lifetime and recurring plans).
+- [pCloud](https://partner.pcloud.com/r/159820): encrypted cloud storage with up to 10 GB free, as an off-site target for your Duplicacy backups, reachable over WebDAV.
+- [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB): up to 20% off your first 12+ month plan, for a Linux VPS to run your Kubernetes or Docker backup stack.
+- More offers: [geiserx.github.io/referrals](https://geiserx.github.io/referrals/).
+- [CashPilot](https://github.com/GeiserX/CashPilot) runs passive-income apps on hardware you already have. What it earns depends on your country, ISP and hardware.
 
-See all active offers at [geiserx.github.io/referrals](https://geiserx.github.io/referrals/), or run [CashPilot](https://github.com/GeiserX/CashPilot) on idle machines (earnings depend on your country, ISP and hardware; referral links support GeiserX projects too). Direct support is open on [GitHub Sponsors](https://github.com/sponsors/geiserx), [Patreon](https://www.patreon.com/geiser) and [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).
+A star on GitHub helps other people find the project. You can also back the work on [GitHub Sponsors](https://github.com/sponsors/geiserx) or [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).
