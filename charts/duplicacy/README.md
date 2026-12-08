@@ -101,13 +101,13 @@ The Web UI block stays generic on purpose:
 - Health endpoint: `/health`
 - Optional Prometheus Operator integration via `exporter.serviceMonitor.enabled`
 
-## Support this project
+## Useful tools & discounts
 
-Some links below are referral links — using them supports this project at no extra cost to you.
+If you are setting up off-site backups, these tools and discounts pair well with duplicacy-container:
 
-- [pCloud](https://partner.pcloud.com/r/159820): encrypted cloud storage with up to 10 GB free, as an off-site target for your Duplicacy backups, reachable over WebDAV.
-- [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB): up to 20% off your first 12+ month plan, for a Linux VPS to run your Kubernetes or Docker backup stack.
-- More offers: [geiserx.github.io/referrals](https://geiserx.github.io/referrals/).
-- [CashPilot](https://github.com/GeiserX/CashPilot) runs passive-income apps on hardware you already have. What it earns depends on your country, ISP and hardware.
+- **[pCloud](https://partner.pcloud.com/r/159820)** — encrypted cloud storage with lifetime plans, an off-site target for small and medium Duplicacy backups over WebDAV.
+- **[Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB)** — a Linux VPS to run your Kubernetes or Docker backup stack; **up to 20% off** your first 12+ month plan (code `ZETQINFOOMAB`).
+- **[CashPilot](https://github.com/GeiserX/CashPilot)** — another project by the same author: a self-hosted dashboard that puts idle homelab hardware to work.
+- More tools and discounts across GeiserX projects: **[geiserx.github.io/referrals](https://geiserx.github.io/referrals/)**.
 
-A star on GitHub helps other people find the project. You can also back the work on [GitHub Sponsors](https://github.com/sponsors/geiserx) or [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).
+<sub>Some links above may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep this project maintained. Direct support: [GitHub Sponsors](https://github.com/sponsors/geiserx) · [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).</sub>
