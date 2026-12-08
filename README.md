@@ -49,7 +49,7 @@ helm install duplicacy duplicacy/duplicacy -f my-values.yaml
 
 If you are setting up off-site backups, these tools and discounts pair well with duplicacy-container:
 
-- **[pCloud](https://partner.pcloud.com/r/159820)** — encrypted cloud storage with lifetime plans, an off-site target for your Duplicacy backups over WebDAV.
+- **[pCloud](https://partner.pcloud.com/r/159820)** — encrypted cloud storage with lifetime plans, an off-site target for small and medium Duplicacy backups over WebDAV.
 - **[Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB)** — a Linux VPS to run your Kubernetes or Docker backup stack; **up to 20% off** your first 12+ month plan (code `ZETQINFOOMAB`).
 - **[CashPilot](https://github.com/GeiserX/CashPilot)** — another project by the same author: a self-hosted dashboard that puts idle homelab hardware to work.
 - More tools and discounts across GeiserX projects: **[geiserx.github.io/referrals](https://geiserx.github.io/referrals/)**.
