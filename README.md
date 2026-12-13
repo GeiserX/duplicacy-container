@@ -49,7 +49,7 @@ helm install duplicacy duplicacy/duplicacy -f my-values.yaml
 
 If you are setting up off-site backups, these tools and discounts pair well with duplicacy-container:
 
-- **[pCloud](https://partner.pcloud.com/r/159820)** — encrypted cloud storage with lifetime plans, an off-site target for small and medium Duplicacy backups over WebDAV.
+- **[pCloud](https://partner.pcloud.com/r/159820)** — encrypted cloud storage with lifetime plans, an off-site target for small, infrequent Duplicacy backups over WebDAV (WebDAV is not recommended for large or frequent backups).
 - **[Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB)** — a Linux VPS to run your Kubernetes or Docker backup stack; **up to 20% off** your first 12+ month plan (code `ZETQINFOOMAB`).
 - **[Unraid](https://unraid.net/pricing?via=b4de8c)** — NAS and Docker/VM OS for running this backup container on your own homelab server.
 - **[CashPilot](https://github.com/GeiserX/CashPilot)** — another project by the same author: a self-hosted dashboard that puts idle homelab hardware to work.
