@@ -1,0 +1,49 @@
+{{- if and .Values.exporter.enabled .Values.exporter.prometheusRule.enabled }}
+{{- $rule := .Values.exporter.prometheusRule }}
+{{- /* Scope every rule to this release's exporter Service, as labelled by the ServiceMonitor. */}}
+{{- $sel := printf "{namespace=%q,service=%q}" .Release.Namespace (printf "%s-exporter" (include "duplicacy.fullname" .)) }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ include "duplicacy.fullname" . }}-exporter
+  {{- with $rule.namespace }}
+  namespace: {{ . }}
+  {{- end }}
+  labels:
+    {{- include "duplicacy.labels" . | nindent 4 }}
+    app.kubernetes.io/component: exporter
+    {{- with $rule.additionalLabels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  groups:
+    - name: {{ include "duplicacy.fullname" . }}.backups
+      rules:
+        - alert: DuplicacyBackupFailed
+          expr: duplicacy_backup_last_exit_code{{ $sel }} != 0
+          for: 5m
+          labels:
+            severity: {{ $rule.severity.failed }}
+          annotations:
+            summary: {{ `"Duplicacy backup {{ $labels.snapshot_id }} on {{ $labels.machine }} failed"` }}
+            description: {{ `"The last backup exited with code {{ $value }}."` }}
+        - alert: DuplicacyBackupStale
+          expr: time() - duplicacy_backup_last_success_timestamp_seconds{{ $sel }} > {{ int $rule.staleAfterSeconds }}
+          for: 1h
+          labels:
+            severity: {{ $rule.severity.stale }}
+          annotations:
+            summary: {{ `"No successful Duplicacy backup for {{ $labels.snapshot_id }} on {{ $labels.machine }}"` }}
+            description: {{ printf "No backup succeeded in the last %d seconds." (int $rule.staleAfterSeconds) | quote }}
+        # Duplicacy exits 0 when it cannot read some files, so a backup with
+        # holes looks like a success without this rule.
+        - alert: DuplicacyBackupSkippedFiles
+          expr: duplicacy_backup_last_files_skipped{{ $sel }} > 0 or duplicacy_backup_last_directories_skipped{{ $sel }} > 0
+          labels:
+            severity: {{ $rule.severity.skippedFiles }}
+          annotations:
+            summary: {{ `"Duplicacy backup {{ $labels.snapshot_id }} left out {{ $value }} entries (access errors)"` }}
+        {{- with $rule.extraRules }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+{{- end }}

@@ -11,6 +11,11 @@ metadata:
     app.kubernetes.io/component: exporter
 spec:
   replicas: {{ .Values.exporter.replicaCount }}
+  {{- if .Values.exporter.persistence.enabled }}
+  # A ReadWriteOnce state volume cannot attach to the old and new pod at once.
+  strategy:
+    type: Recreate
+  {{- end }}
   selector:
     matchLabels:
       {{- include "duplicacy.exporter.selectorLabels" . | nindent 6 }}
@@ -31,6 +36,7 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       serviceAccountName: {{ include "duplicacy.serviceAccountName" . }}
+      automountServiceAccountToken: false
       {{- with .Values.exporter.podSecurityContext }}
       securityContext:
         {{- toYaml . | nindent 8 }}
@@ -58,6 +64,16 @@ spec:
               value: {{ .Values.exporter.webhookPath | quote }}
             - name: LOG_FILE
               value: {{ ternary .Values.cron.logFile "" (or .Values.sharedLogs.enabled (not (hasPrefix "/logs/" .Values.cron.logFile))) | quote }}
+            - name: LOG_LEVEL
+              value: {{ .Values.exporter.logLevel | quote }}
+            {{- with (include "duplicacy.exporter.machineName" .) }}
+            - name: MACHINE_NAME
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.exporter.snapshotId }}
+            - name: SNAPSHOT_ID
+              value: {{ . | quote }}
+            {{- end }}
             {{- if .Values.exporter.storageHostMap }}
             - name: STORAGE_HOST_MAP
               value: {{ toJson .Values.exporter.storageHostMap | quote }}
@@ -94,6 +110,8 @@ spec:
             {{- toYaml . | nindent 12 }}
           {{- end }}
           volumeMounts:
+            - name: state
+              mountPath: /data
             {{- if .Values.sharedLogs.enabled }}
             - name: shared-logs
               mountPath: /logs
@@ -103,6 +121,13 @@ spec:
             {{- toYaml . | nindent 12 }}
             {{- end }}
       volumes:
+        - name: state
+          {{- if or .Values.exporter.persistence.enabled .Values.exporter.persistence.existingClaim }}
+          persistentVolumeClaim:
+            claimName: {{ default (printf "%s-exporter-state" (include "duplicacy.fullname" .)) .Values.exporter.persistence.existingClaim }}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
         {{- if .Values.sharedLogs.enabled }}
         - name: shared-logs
           persistentVolumeClaim:

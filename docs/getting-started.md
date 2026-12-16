@@ -33,6 +33,8 @@ cron:
       s3Id: access-key
       s3Secret: secret-key
       password: repo-password
+  env:
+    host: nas   # the machine label on the exporter's backup metrics
 ```
 
 To keep credentials out of values, create a Secret with the same keys the chart would render

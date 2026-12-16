@@ -48,6 +48,7 @@ spec:
             {{- toYaml . | nindent 12 }}
           {{- end }}
           serviceAccountName: {{ include "duplicacy.serviceAccountName" . }}
+          automountServiceAccountToken: false
           {{- with .Values.cron.podSecurityContext }}
           securityContext:
             {{- toYaml . | nindent 12 }}

@@ -41,6 +41,8 @@ cron:
       s3Id: access-key
       s3Secret: secret-key
       password: repo-password
+  env:
+    host: nas   # also the machine label on the exporter's metrics
 
 sharedLogs:
   enabled: true
@@ -48,6 +50,8 @@ sharedLogs:
 exporter:
   enabled: true
   serviceMonitor:
+    enabled: true
+  prometheusRule:
     enabled: true
 ```
 
@@ -91,6 +95,9 @@ The Web UI block stays generic on purpose:
 - `cron.timeZone`: pin the CronJob to an explicit timezone instead of relying on cluster defaults; this field requires a Kubernetes version that supports CronJob time zones
 - `sharedLogs.existingClaim`: use an existing PVC for `LOG_FILE` mode
 - `sharedLogs.accessModes`: keep `ReadWriteMany` unless you are intentionally constraining both workloads to the same node
+- `exporter.machineName`: the `machine` label on backup metrics. In `log_tail` mode the exporter drops backup metrics until this label resolves, so the chart falls back to `cron.env.host` when it is empty
+- `exporter.snapshotId`: the snapshot id for stock `duplicacy backup` logs without section headers or `DUPLICACY_META` lines
+- `exporter.persistence.*`: where the exporter keeps its metric state (`/data`). Off by default: an `emptyDir` keeps state across container restarts only. Turn it on (or set `existingClaim`) so "last backup" values survive pod rescheduling
 - `exporter.storageHostMap`: map raw storage hosts/IPs to friendly labels in metrics
 - `exporter.tailscaleDomain`: optional friendly domain suffix for exporter labels; left empty by default
 - `web.persistence.config.*`: keep Web UI config on a PVC while leaving logs/cache ephemeral unless you override them
@@ -100,6 +107,15 @@ The Web UI block stays generic on purpose:
 - Metrics endpoint: `/metrics`
 - Health endpoint: `/health`
 - Optional Prometheus Operator integration via `exporter.serviceMonitor.enabled`
+- Optional alerts via `exporter.prometheusRule.enabled`: `DuplicacyBackupFailed` (last exit code is not 0), `DuplicacyBackupStale` (no success in `exporter.prometheusRule.staleAfterSeconds`, 26 hours by default) and `DuplicacyBackupSkippedFiles` (Duplicacy exits 0 when it cannot read some files). The rules match the `namespace` and `service` labels the ServiceMonitor adds, so enable both. Add your own rules with `exporter.prometheusRule.extraRules`
+- In `webhook` mode, point the Duplicacy Web UI report URL at `http://<release>-duplicacy-exporter.<namespace>.svc:9750/webhook`; the install notes print the exact URL
+
+## Security Defaults
+
+- The exporter runs as UID 65534 with a read-only root filesystem, no Linux capabilities and the `RuntimeDefault` seccomp profile. It only reads `/logs` and writes `/data`
+- No pod mounts a service account token: none of the workloads talk to the Kubernetes API
+- The backup Job keeps the image defaults (root), because it must read the files it backs up. Tighten `cron.podSecurityContext` and `cron.securityContext` if your sources allow it
+- Deployments with a `ReadWriteOnce` PVC (the Web UI config, the exporter state) use the `Recreate` strategy, so an upgrade does not wait on a volume the old pod still holds
 
 ## Useful tools & discounts
 

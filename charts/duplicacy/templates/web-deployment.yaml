@@ -8,6 +8,11 @@ metadata:
     app.kubernetes.io/component: web
 spec:
   replicas: 1
+  {{- if or .Values.web.persistence.config.enabled .Values.web.persistence.config.existingClaim }}
+  # A ReadWriteOnce config volume cannot attach to the old and new pod at once.
+  strategy:
+    type: Recreate
+  {{- end }}
   selector:
     matchLabels:
       {{- include "duplicacy.web.selectorLabels" . | nindent 6 }}
@@ -28,6 +33,7 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       serviceAccountName: {{ include "duplicacy.serviceAccountName" . }}
+      automountServiceAccountToken: false
       {{- with .Values.web.podSecurityContext }}
       securityContext:
         {{- toYaml . | nindent 8 }}
