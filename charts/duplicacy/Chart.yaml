@@ -3,8 +3,8 @@ name: duplicacy
 description: Helm chart for the Duplicacy container stack on Kubernetes
 type: application
 kubeVersion: ">=1.21.0-0"
-version: 0.2.0
-appVersion: "0.1.1"
+version: 0.2.1
+appVersion: "0.1.2"
 maintainers:
   - name: Sergio Fernandez
     email: acsdesk@protonmail.com
@@ -39,6 +39,6 @@ annotations:
       description: Use the Recreate strategy when a ReadWriteOnce PVC is attached, so upgrades do not hang
   artifacthub.io/images: |
     - name: duplicacy-container
-      image: drumsergio/duplicacy-container:0.1.1
+      image: drumsergio/duplicacy-container:0.1.2
     - name: duplicacy-exporter
-      image: drumsergio/duplicacy-exporter:0.7.0
+      image: drumsergio/duplicacy-exporter:0.8.0

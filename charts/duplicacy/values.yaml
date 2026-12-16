@@ -18,7 +18,7 @@ cron:
   enabled: true
   image:
     repository: drumsergio/duplicacy-container
-    tag: "0.1.1"
+    tag: "0.1.2"
     pullPolicy: IfNotPresent
   schedule: "0 2 * * *"
   timeZone: ""
@@ -104,7 +104,7 @@ exporter:
   enabled: true
   image:
     repository: drumsergio/duplicacy-exporter
-    tag: "0.7.0"
+    tag: "0.8.0"
     pullPolicy: IfNotPresent
   mode: log_tail
   port: 9750
