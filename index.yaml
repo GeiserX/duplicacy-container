@@ -2,6 +2,54 @@ apiVersion: v1
 entries:
   duplicacy:
   - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
+          description: Default to duplicacy-container 0.1.1 and duplicacy-exporter 0.7.0
+        - kind: fixed
+          description: Set the exporter MACHINE_NAME from cron.env.host, so log_tail metrics are no longer dropped
+        - kind: added
+          description: Optional PrometheusRule for failed, stale and incomplete backups
+        - kind: added
+          description: Exporter state volume at /data, optionally on a PVC
+        - kind: security
+          description: Run the exporter as non-root with a read-only root filesystem and no capabilities
+        - kind: fixed
+          description: Use the Recreate strategy when a ReadWriteOnce PVC is attached, so upgrades do not hang
+      artifacthub.io/images: |
+        - name: duplicacy-container
+          image: drumsergio/duplicacy-container:0.1.1
+        - name: duplicacy-exporter
+          image: drumsergio/duplicacy-exporter:0.7.0
+      licenses: GPL-3.0-or-later
+    apiVersion: v2
+    appVersion: 0.1.1
+    created: "2026-12-16T19:26:27.483868264Z"
+    description: Helm chart for the Duplicacy container stack on Kubernetes
+    digest: 17707b296042c885ad3704e3c4a76fbf171059456f1d7fdc3754bc1689b26c58
+    home: https://github.com/GeiserX/duplicacy-container
+    keywords:
+    - duplicacy
+    - backup
+    - webui
+    - prometheus
+    - exporter
+    - s3
+    - monitoring
+    - kubernetes
+    kubeVersion: '>=1.21.0-0'
+    maintainers:
+    - email: acsdesk@protonmail.com
+      name: Sergio Fernandez
+    name: duplicacy
+    sources:
+    - https://github.com/GeiserX/duplicacy-container
+    - https://github.com/GeiserX/duplicacy-cli-cron
+    - https://github.com/GeiserX/duplicacy-exporter
+    type: application
+    urls:
+    - https://github.com/GeiserX/duplicacy-container/releases/download/duplicacy-0.2.0/duplicacy-0.2.0.tgz
+    version: 0.2.0
+  - annotations:
       licenses: GPL-3.0-or-later
     apiVersion: v2
     appVersion: 0.1.0
@@ -121,4 +169,4 @@ entries:
     urls:
     - https://github.com/GeiserX/duplicacy-container/releases/download/duplicacy-0.1.0/duplicacy-0.1.0.tgz
     version: 0.1.0
-generated: "2026-09-29T22:40:36.628364889Z"
+generated: "2026-12-16T19:26:27.483896331Z"
