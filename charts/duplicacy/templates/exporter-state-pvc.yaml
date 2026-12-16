@@ -1,0 +1,18 @@
+{{- if and .Values.exporter.enabled .Values.exporter.persistence.enabled (not .Values.exporter.persistence.existingClaim) }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "duplicacy.fullname" . }}-exporter-state
+  labels:
+    {{- include "duplicacy.labels" . | nindent 4 }}
+    app.kubernetes.io/component: exporter
+spec:
+  accessModes:
+    {{- toYaml .Values.exporter.persistence.accessModes | nindent 4 }}
+  {{- with .Values.exporter.persistence.storageClass }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.exporter.persistence.size }}
+{{- end }}

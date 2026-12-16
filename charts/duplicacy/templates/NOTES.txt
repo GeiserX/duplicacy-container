@@ -32,6 +32,22 @@ Duplicacy has been deployed to your cluster.
 {{- else }}
   To enable Prometheus Operator auto-discovery, set exporter.serviceMonitor.enabled=true.
 {{- end }}
+{{- if .Values.exporter.prometheusRule.enabled }}
+  A PrometheusRule alerts on failed, stale and incomplete backups.
+{{- if not .Values.exporter.serviceMonitor.enabled }}
+  WARNING: the alert rules match the labels the ServiceMonitor adds. Enable exporter.serviceMonitor too.
+{{- end }}
+{{- else }}
+  To get alerts for failed, stale and incomplete backups, set exporter.prometheusRule.enabled=true.
+{{- end }}
+{{- if and (eq .Values.exporter.mode "log_tail") (not (include "duplicacy.exporter.machineName" .)) }}
+  WARNING: neither exporter.machineName nor cron.env.host is set. In log_tail mode the exporter
+  drops backup metrics until your scripts print a DUPLICACY_META line with the machine name.
+{{- end }}
+{{- if eq .Values.exporter.mode "webhook" }}
+  Point the Duplicacy Web UI report URL at:
+    http://{{ include "duplicacy.fullname" . }}-exporter.{{ .Release.Namespace }}.svc:{{ .Values.exporter.port }}{{ .Values.exporter.webhookPath }}
+{{- end }}
 {{- end }}
 
 {{- if and .Values.cron.enabled .Values.exporter.enabled .Values.sharedLogs.enabled }}

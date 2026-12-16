@@ -28,7 +28,7 @@ That stack is bigger than an exporter-only concern, so it lives better in its ow
 
 The bundled image is intentionally minimal:
 
-- it ships Duplicacy CLI 3.2.5 plus `shoutrrr` 0.8.0 on Alpine 3.23
+- it ships Duplicacy CLI 3.2.5 plus `shoutrrr` 0.8.0 on Alpine 3.23 (build arguments `DUPLICACY_VERSION` and `SHOUTRRR_VERSION`)
 - it keeps the familiar periodic directory layout
 - it expects operators to mount their own `/config` and `/etc/periodic/*` content
 

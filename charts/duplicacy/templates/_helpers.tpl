@@ -104,3 +104,10 @@ Secret name used by the backup Job.
 {{- include "duplicacy.fullname" . -}}
 {{- end -}}
 {{- end }}
+
+{{/*
+Machine label for the exporter: exporter.machineName, else cron.env.host.
+*/}}
+{{- define "duplicacy.exporter.machineName" -}}
+{{- default .Values.cron.env.host .Values.exporter.machineName -}}
+{{- end }}

@@ -16,5 +16,8 @@ The values most installs touch:
 | `cron.notification.shoutrrrUrl` | `""` | Where the scripts send notifications |
 | `sharedLogs.enabled` | `true` | The log PVC the exporter tails in `log_tail` mode |
 | `exporter.mode` | `log_tail` | `log_tail` or `webhook` |
+| `cron.env.host` | `""` | The host name your scripts use; also the exporter's `machine` label unless `exporter.machineName` is set |
 | `exporter.serviceMonitor.enabled` | `false` | Create a Prometheus Operator ServiceMonitor |
+| `exporter.prometheusRule.enabled` | `false` | Create alerts for failed, stale and incomplete backups (needs the ServiceMonitor) |
+| `exporter.persistence.enabled` | `false` | Keep the exporter's metric state on a PVC instead of an `emptyDir` |
 | `web.enabled` | `false` | Deploy a Web UI pod; needs `web.image.repository` and `web.image.tag` |

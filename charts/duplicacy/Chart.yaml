@@ -3,8 +3,8 @@ name: duplicacy
 description: Helm chart for the Duplicacy container stack on Kubernetes
 type: application
 kubeVersion: ">=1.21.0-0"
-version: 0.1.3
-appVersion: "0.1.0"
+version: 0.2.0
+appVersion: "0.1.1"
 maintainers:
   - name: Sergio Fernandez
     email: acsdesk@protonmail.com
@@ -24,3 +24,21 @@ sources:
   - https://github.com/GeiserX/duplicacy-exporter
 annotations:
   licenses: GPL-3.0-or-later
+  artifacthub.io/changes: |
+    - kind: changed
+      description: Default to duplicacy-container 0.1.1 and duplicacy-exporter 0.7.0
+    - kind: fixed
+      description: Set the exporter MACHINE_NAME from cron.env.host, so log_tail metrics are no longer dropped
+    - kind: added
+      description: Optional PrometheusRule for failed, stale and incomplete backups
+    - kind: added
+      description: Exporter state volume at /data, optionally on a PVC
+    - kind: security
+      description: Run the exporter as non-root with a read-only root filesystem and no capabilities
+    - kind: fixed
+      description: Use the Recreate strategy when a ReadWriteOnce PVC is attached, so upgrades do not hang
+  artifacthub.io/images: |
+    - name: duplicacy-container
+      image: drumsergio/duplicacy-container:0.1.1
+    - name: duplicacy-exporter
+      image: drumsergio/duplicacy-exporter:0.7.0

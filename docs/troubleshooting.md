@@ -23,6 +23,13 @@ log PVC is bound in both pods (`kubectl get pvc`); with a `ReadWriteOnce` class 
 the same node. The Job's log lines need a snapshot ID and machine name for the exporter to label them;
 see [duplicacy-exporter's troubleshooting](https://github.com/GeiserX/duplicacy-exporter/blob/main/docs/troubleshooting.md).
 
+If the exporter log says `could not be labelled ... metrics dropped`, set `cron.env.host` (or
+`exporter.machineName`) for the machine label, or have your scripts print `DUPLICACY_META` lines. Stock
+`duplicacy backup` logs without section headers also need `exporter.snapshotId`.
+
+The exporter starts reading the shared log file at its end. If the file did not exist yet when the
+exporter started, the first Job's output is skipped; the next run is counted.
+
 ## Reporting a bug
 
 Open an issue at https://github.com/GeiserX/duplicacy-container/issues with the chart version, your

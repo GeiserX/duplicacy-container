@@ -18,7 +18,7 @@ cron:
   enabled: true
   image:
     repository: drumsergio/duplicacy-container
-    tag: "0.1.0"
+    tag: "0.1.1"
     pullPolicy: IfNotPresent
   schedule: "0 2 * * *"
   timeZone: ""
@@ -104,15 +104,36 @@ exporter:
   enabled: true
   image:
     repository: drumsergio/duplicacy-exporter
-    tag: "0.3.4"
+    tag: "0.7.0"
     pullPolicy: IfNotPresent
   mode: log_tail
   port: 9750
   webhookPath: /webhook
   replayHours: 25
   tailscaleDomain: ""
+  # -- Machine label for backup metrics (MACHINE_NAME). In log_tail mode the
+  # -- exporter drops backup metrics until a machine label resolves, so when this
+  # -- is empty the chart falls back to cron.env.host. Leave both empty only if
+  # -- your scripts emit DUPLICACY_META lines that carry the machine name.
+  machineName: ""
+  # -- Snapshot id (SNAPSHOT_ID) for stock `duplicacy backup` logs without
+  # -- section headers or DUPLICACY_META lines.
+  snapshotId: ""
+  logLevel: INFO
   storageHostMap: {}
+  # -- Keep this at 1: in log_tail mode every replica tails the same file and
+  # -- reports the same backups.
   replicaCount: 1
+  # -- Where the exporter keeps its metric state (/data), so "last backup" values
+  # -- survive a restart. Disabled: an emptyDir, which survives container restarts
+  # -- but not pod rescheduling. Enabled: a PVC (or existingClaim).
+  persistence:
+    enabled: false
+    existingClaim: ""
+    size: 100Mi
+    storageClass: ""
+    accessModes:
+      - ReadWriteOnce
   service:
     type: ClusterIP
     annotations: {}
@@ -124,14 +145,41 @@ exporter:
     additionalLabels: {}
     relabelings: []
     metricRelabelings: []
+  # -- Prometheus Operator alerting rules for failed, stale and incomplete backups.
+  prometheusRule:
+    enabled: false
+    namespace: ""
+    additionalLabels: {}
+    # -- Alert when no backup succeeded for this many seconds (default 26h, a
+    # -- daily schedule plus slack).
+    staleAfterSeconds: 93600
+    severity:
+      failed: warning
+      stale: critical
+      skippedFiles: warning
+    # -- Extra rules appended to the group as-is.
+    extraRules: []
   extraEnv: []
   extraEnvFrom: []
   extraVolumes: []
   extraVolumeMounts: []
   podAnnotations: {}
   podLabels: {}
-  podSecurityContext: {}
-  securityContext: {}
+  # -- The exporter needs no root: it reads /logs and writes /data only.
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 65534
+    runAsGroup: 65534
+    fsGroup: 65534
+    fsGroupChangePolicy: OnRootMismatch
+    seccompProfile:
+      type: RuntimeDefault
+  securityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop:
+        - ALL
   nodeSelector: {}
   tolerations: []
   affinity: {}
