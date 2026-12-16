@@ -14,8 +14,15 @@ jobs:
 
       - uses: azure/setup-helm@v4
 
+      - name: Install kubeconform
+        env:
+          KUBECONFORM_VERSION: v0.8.0
+        run: |
+          curl -fsSL "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz" \
+            | tar xz -C /usr/local/bin kubeconform
+
       - name: Lint chart
-        run: helm lint ./charts/duplicacy
+        run: helm lint --strict ./charts/duplicacy
 
       - name: Render default chart
         run: helm template duplicacy ./charts/duplicacy >/tmp/duplicacy-default.yaml
@@ -36,6 +43,45 @@ jobs:
           --set web.image.repository=test/duplicacy-web
           --set web.image.tag=1.0.0
           >/tmp/duplicacy-web.yaml
+
+      - name: Render monitoring variant
+        run: >
+          helm template duplicacy ./charts/duplicacy
+          --set cron.env.host=nas
+          --set exporter.serviceMonitor.enabled=true
+          --set exporter.prometheusRule.enabled=true
+          --set exporter.persistence.enabled=true
+          >/tmp/duplicacy-monitoring.yaml
+
+      - name: Render webhook variant
+        run: >
+          helm template duplicacy ./charts/duplicacy
+          --set exporter.mode=webhook
+          --set sharedLogs.enabled=false
+          >/tmp/duplicacy-webhook.yaml
+
+      - name: Reject log_tail without shared logs
+        run: |
+          if helm template duplicacy ./charts/duplicacy --set sharedLogs.enabled=false >/dev/null 2>&1; then
+            echo "expected the chart to refuse exporter.mode=log_tail with sharedLogs.enabled=false" >&2
+            exit 1
+          fi
+
+      - name: Validate rendered manifests
+        run: >
+          kubeconform -strict -summary -kubernetes-version 1.30.0
+          -schema-location default
+          -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
+          /tmp/duplicacy-*.yaml
+
+  shell:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ShellCheck entrypoint
+        run: shellcheck entrypoint.sh
 
   docker:
     runs-on: ubuntu-latest
