@@ -11,10 +11,11 @@ metadata:
     app.kubernetes.io/component: exporter
 spec:
   replicas: {{ .Values.exporter.replicaCount }}
-  {{- if .Values.exporter.persistence.enabled }}
+  {{- if or .Values.exporter.persistence.enabled .Values.exporter.persistence.existingClaim }}
   # A ReadWriteOnce state volume cannot attach to the old and new pod at once.
   strategy:
     type: Recreate
+    rollingUpdate: null
   {{- end }}
   selector:
     matchLabels:
